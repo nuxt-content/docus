@@ -1,4 +1,4 @@
-import { createNuxtContent } from '@nuxt/content/content'
+import { createNuxtContent } from '@nuxt/content/server'
 import type { JsonSchema } from 'comark-content'
 import fs from 'comark-content/sources/fs'
 import json from 'comark-content/plugins/json'

@@ -38,8 +38,7 @@ echo "› Installing the packed layer"
 npm pkg set "dependencies.docus=file:$tarball"
 # Same edge packages as the pnpm overrides in `pnpm-workspace.yaml`, until Nuxt Content v4 is on npm.
 npm pkg set \
-  "overrides.@nuxt/content=https://pkg.pr.new/nuxt/content/@nuxt/content4@afe2c56" \
-  "overrides.comark-content=https://pkg.pr.new/comark-content@ec7a084" \
+  "overrides.@nuxt/content=https://pkg.pr.new/@nuxt/content@3de1066" \
   "overrides.comark=https://pkg.pr.new/comarkdown/comark/comark@ff4661da9422748e74bcfcee497cd6835185344a" \
   "overrides.@comark/vue=https://pkg.pr.new/comarkdown/comark/@comark/vue@ff4661da9422748e74bcfcee497cd6835185344a" \
   "overrides.nuxt-agent-discovery=https://pkg.pr.new/benjamincanac/nuxt-agent-discovery@584d145"
