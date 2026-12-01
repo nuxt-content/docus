@@ -3,6 +3,7 @@ import { defu } from 'defu'
 import { resolveModulePath } from 'exsolve'
 import { readdirSync } from 'node:fs'
 import { dirname } from 'pathe'
+import type { ModuleOptions as ContentOptions } from '@nuxt/content'
 import type { ModuleOptions as AgentDiscoveryOptions } from 'nuxt-agent-discovery'
 import { findLocaleFile, getLocaleKey, normalizeLocale } from '../utils/locale'
 import { findLocaleFolder, getContentSources } from '../utils/pages'
@@ -15,7 +16,6 @@ type I18nLocale = string | { code: string, name?: string, language?: string }
 type DocusI18nOptions = { locales?: I18nLocale[], defaultLocale?: string, strategy?: string }
 type DocusMcpOptions = { route?: string, enabled?: boolean, name?: string, browserRedirect?: string }
 type DocusLlmsSection = { title: string, description?: string, navigation?: string }
-type ContentOptions = { mode?: string, compatibilityVersion?: number }
 type RegisterModuleOptions = {
   langDir: string
   locales: Array<{ code: string, name: string, language: string, file: string }>
@@ -251,13 +251,14 @@ export default defineNuxtModule({
     }
 
     const contentOptions = ((nuxt.options as typeof nuxt.options & { content?: ContentOptions }).content ||= {})
-    const prerenderContentOptions = { mode: 'server-only', compatibilityVersion: 4 } as const
-    for (const [key, value] of Object.entries(prerenderContentOptions) as [keyof ContentOptions, string | number][]) {
-      if (contentOptions[key] !== undefined && contentOptions[key] !== value) {
-        log.warn(`\`content.${key}: ${JSON.stringify(contentOptions[key])}\` is replaced by \`${JSON.stringify(value)}\`, which \`docus.mode: 'prerender'\` needs.`)
-      }
-      (contentOptions as Record<string, unknown>)[key] = value
+    if (contentOptions.mode !== undefined && contentOptions.mode !== 'server-only') {
+      log.warn(`\`content.mode: ${JSON.stringify(contentOptions.mode)}\` is replaced by \`"server-only"\`, which \`docus.mode: 'prerender'\` needs.`)
     }
+    if (contentOptions.compatibilityVersion !== undefined && contentOptions.compatibilityVersion !== 4) {
+      log.warn(`\`content.compatibilityVersion: ${JSON.stringify(contentOptions.compatibilityVersion)}\` is replaced by \`4\`, which \`docus.mode: 'prerender'\` needs.`)
+    }
+    contentOptions.mode = 'server-only'
+    contentOptions.compatibilityVersion = 4
 
     // Read by the layer's `server/content.ts`, at build here and on the server through `nitro.replace`
     process.env.DOCUS_CONTENT_SOURCES = JSON.stringify(getContentSources(dir, contentLocales))

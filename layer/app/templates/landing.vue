@@ -15,10 +15,10 @@ useSeo({
   title,
   description,
   type: 'website',
-  ogImage: page.value?.data.seo?.ogImage as string | undefined,
+  ogImage: page.value.data.seo?.ogImage,
 })
 
-if (!page.value?.data.seo?.ogImage) {
+if (!page.value.data.seo?.ogImage) {
   defineOgImage('Landing', {
     title: formatOgTitle(title),
     description: formatOgDescription(title, description),

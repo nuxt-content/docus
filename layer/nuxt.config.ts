@@ -112,8 +112,7 @@ export default defineNuxtConfig({
     ],
   },
   sitemap: {
-    // Content is the source of truth: the prerendered routes would list every
-    // page anyway, `sitemap: false` in a page's frontmatter included.
+    // Prerendered routes ignore frontmatter `sitemap: false`, so read URLs from content instead.
     excludeAppSources: true,
     sources: ['/api/__sitemap__/urls'],
   },

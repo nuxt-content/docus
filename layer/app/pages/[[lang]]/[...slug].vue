@@ -21,20 +21,19 @@ if (!page.value) {
   throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
 }
 
-// The leading h1 and paragraph stand in for a missing frontmatter `title` and `description`
 const pageTitle = page.value.data.title || page.value.meta.title
 const pageDescription = page.value.data.description || page.value.meta.description
 const title = page.value.data.seo?.title || pageTitle
 const description = page.value.data.seo?.description || pageDescription
 
-const headline = ref(findPageHeadline(navigation?.value, page.value?.path))
+const headline = ref(findPageHeadline(navigation?.value, page.value.path))
 const breadcrumbs = computed(() => findPageBreadcrumbs(navigation?.value, page.value?.path || ''))
 
 useSeo({
   title,
   description,
   type: 'article',
-  modifiedAt: (page.value.data as Record<string, unknown>).modifiedAt as string | undefined,
+  modifiedAt: page.value.data.modifiedAt,
   breadcrumbs,
 })
 watch(() => navigation?.value, () => {

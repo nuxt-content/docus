@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { docsFolderExists, findLocaleFolder, getContentSources, landingPageExists } from '../../layer/utils/pages'
+import { findLocaleFolder, getContentSources, landingPageExists } from '../../layer/utils/pages'
 
 let rootDir: string
 
@@ -20,20 +20,6 @@ describe('landingPageExists', () => {
     mkdirSync(join(rootDir, 'app/pages'), { recursive: true })
     writeFileSync(join(rootDir, 'app/pages/index.vue'), '<template />')
     expect(landingPageExists(rootDir)).toBe(true)
-  })
-})
-
-describe('docsFolderExists', () => {
-  it('checks `content/docs` without a locale', () => {
-    expect(docsFolderExists(rootDir)).toBe(false)
-    mkdirSync(join(rootDir, 'content/docs'), { recursive: true })
-    expect(docsFolderExists(rootDir)).toBe(true)
-  })
-
-  it('checks `content/<locale>/docs` with a locale', () => {
-    mkdirSync(join(rootDir, 'content/fr/docs'), { recursive: true })
-    expect(docsFolderExists(rootDir, 'fr')).toBe(true)
-    expect(docsFolderExists(rootDir, 'en')).toBe(false)
   })
 })
 

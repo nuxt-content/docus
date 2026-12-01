@@ -1,9 +1,6 @@
 import { z } from 'zod'
 
-/**
- * Frontmatter of a Docus page, declared on the content source.
- * A declared schema replaces inference, so fields outside it are untyped.
- */
+// A declared schema replaces inference in comark-content, so list every frontmatter field Docus reads.
 export const docsSchema = z.object({
   title: z.string().optional(),
   description: z.string().optional(),

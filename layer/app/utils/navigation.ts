@@ -6,9 +6,6 @@ export const flattenNavigation = (items?: ContentNavigationItem[]): ContentNavig
     : [item],
 ) || []
 
-/**
- * Transform navigation data by stripping locale and docs levels, and the landing page
- */
 export function transformNavigation(
   data: ContentNavigationItem[],
   isI18nEnabled: boolean,
@@ -22,15 +19,13 @@ export function transformNavigation(
   return items.filter(item => item.path !== (root || '/'))
 }
 
-/**
- * Previous and next pages in reading order. A folder is skipped when it has no page or lists its own index.
- */
 export function findSurround(
   navigation: ContentNavigationItem[] | undefined,
   path: string,
 ): [ContentNavigationItem | null, ContentNavigationItem | null] {
   const flatten = (items: ContentNavigationItem[]): ContentNavigationItem[] => items.flatMap((item) => {
     const children = item.children ? flatten(item.children) : []
+    // Skip folders without a page or that already list their own index
     if (item.page === false || children.some(child => child.path === item.path)) {
       return children
     }

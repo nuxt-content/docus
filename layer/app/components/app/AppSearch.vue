@@ -13,12 +13,10 @@ if (import.meta.dev && useAppConfig().search?.fts !== undefined) {
   console.warn('[docus] `search.fts` in `app.config.ts` is deprecated: search always runs SQLite FTS5 in a web worker.')
 }
 
-// One source per locale, so the worker only downloads the current locale's snapshot
 const { status, warmup, search } = useNuxtContentWorker({
   instances: () => [isEnabled.value ? `docs_${getLocaleKey(locale.value)}` : 'docs'],
 })
 
-// Loads the snapshot once the page is ready, so the first query doesn't wait for it
 onNuxtReady(warmup)
 
 // With `search`, the palette hides the navigation until a query is typed, so list the main sections
