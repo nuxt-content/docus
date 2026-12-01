@@ -8,16 +8,16 @@
   },
   "dependencies": {
     "@nuxt/ui": "^4.13.1",
-    "@nuxtjs/i18n": "^10.6.0",
+    "@nuxtjs/i18n": "^10.7.0",
     "@vercel/analytics": "^2.0.1",
-    "@vercel/speed-insights": "^2.1.0",
+    "@vercel/speed-insights": "^2.1.1",
     "docus": "workspace:*",
     "nuxt": "4.7.0",
     "nuxt-studio": "^1.8.2",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@ai-sdk/vue": "^4.0.181",
-    "ai": "^7.0.181"
+    "@ai-sdk/vue": "^4.0.186",
+    "ai": "^7.0.186"
   }
 }
