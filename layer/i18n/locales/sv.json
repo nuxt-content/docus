@@ -74,5 +74,9 @@
       "finding": "Att hitta det bästa svaret",
       "finished": "Använda källor"
     }
+  },
+  "search": {
+    "loading": "Läser in sökningen...",
+    "failed": "Sökningen kunde inte läsas in. Kontrollera anslutningen och försök igen."
   }
 }

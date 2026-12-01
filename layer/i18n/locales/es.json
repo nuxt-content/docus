@@ -74,5 +74,9 @@
       "finding": "Encontrar la mejor respuesta",
       "finished": "Fuentes utilizadas"
     }
+  },
+  "search": {
+    "loading": "Cargando la búsqueda...",
+    "failed": "No se pudo cargar la búsqueda. Comprueba tu conexión e inténtalo de nuevo."
   }
 }

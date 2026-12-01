@@ -74,5 +74,9 @@
       "finding": "Găsirea celui mai bun răspuns",
       "finished": "Surse folosite"
     }
+  },
+  "search": {
+    "loading": "Se încarcă căutarea...",
+    "failed": "Căutarea nu a putut fi încărcată. Verifică conexiunea și încearcă din nou."
   }
 }

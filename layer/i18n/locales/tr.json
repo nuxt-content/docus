@@ -74,5 +74,9 @@
       "finding": "En iyi yanıt bulunuyor",
       "finished": "Kullanılan kaynaklar"
     }
+  },
+  "search": {
+    "loading": "Arama yükleniyor...",
+    "failed": "Arama yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin."
   }
 }

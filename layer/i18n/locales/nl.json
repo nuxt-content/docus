@@ -74,5 +74,9 @@
       "finding": "Het beste antwoord vinden",
       "finished": "Gebruikte bronnen"
     }
+  },
+  "search": {
+    "loading": "Zoeken wordt geladen...",
+    "failed": "Zoeken kon niet worden geladen. Controleer je verbinding en probeer het opnieuw."
   }
 }

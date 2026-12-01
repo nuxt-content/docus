@@ -74,5 +74,9 @@
       "finding": "Nalezení nejlepší odpovědi",
       "finished": "Použité zdroje"
     }
+  },
+  "search": {
+    "loading": "Načítání vyhledávání...",
+    "failed": "Vyhledávání se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu."
   }
 }

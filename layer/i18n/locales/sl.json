@@ -74,5 +74,9 @@
       "finding": "Iskanje najboljšega odgovora",
       "finished": "Uporabljeni viri"
     }
+  },
+  "search": {
+    "loading": "Nalaganje iskanja...",
+    "failed": "Iskanja ni bilo mogoče naložiti. Preverite povezavo in poskusite znova."
   }
 }

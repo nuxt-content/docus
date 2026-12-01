@@ -74,5 +74,9 @@
       "finding": "Znajdowanie najlepszej odpowiedzi",
       "finished": "Wykorzystane źródła"
     }
+  },
+  "search": {
+    "loading": "Ładowanie wyszukiwania...",
+    "failed": "Nie udało się załadować wyszukiwania. Sprawdź połączenie i spróbuj ponownie."
   }
 }

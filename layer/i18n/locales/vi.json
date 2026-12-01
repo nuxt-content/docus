@@ -74,5 +74,9 @@
       "finding": "Tìm câu trả lời tốt nhất",
       "finished": "Nguồn được sử dụng"
     }
+  },
+  "search": {
+    "loading": "Đang tải tìm kiếm...",
+    "failed": "Không thể tải tìm kiếm. Hãy kiểm tra kết nối và thử lại."
   }
 }

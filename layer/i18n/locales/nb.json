@@ -74,5 +74,9 @@
       "finding": "Finne det beste svaret",
       "finished": "Kilder brukt"
     }
+  },
+  "search": {
+    "loading": "Laster inn søk...",
+    "failed": "Søket kunne ikke lastes inn. Sjekk tilkoblingen din og prøv igjen."
   }
 }

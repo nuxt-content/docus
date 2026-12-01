@@ -74,5 +74,9 @@
       "finding": "Trobar la millor resposta",
       "finished": "Fonts utilitzades"
     }
+  },
+  "search": {
+    "loading": "S'està carregant la cerca...",
+    "failed": "No s'ha pogut carregar la cerca. Comproveu la connexió i torneu-ho a provar."
   }
 }

@@ -7,7 +7,7 @@ const props = defineProps<{
 }>()
 
 const { forced: forcedColorMode } = useDocusColorMode()
-const { locale, isEnabled } = useDocusI18n()
+const { locale, isEnabled, t } = useDocusI18n()
 
 if (import.meta.dev && useAppConfig().search?.fts !== undefined) {
   console.warn('[docus] `search.fts` in `app.config.ts` is deprecated: search always runs SQLite FTS5 in a web worker.')
@@ -34,7 +34,15 @@ const links = computed(() => props.navigation?.filter(item => item.children?.len
     :navigation="navigation"
     :search="search"
     :search-status="status"
+    :loading="status === 'loading'"
     :links="links"
     :color-mode="!forcedColorMode"
-  />
+  >
+    <template
+      v-if="status === 'loading' || status === 'error'"
+      #empty
+    >
+      {{ t(status === 'loading' ? 'search.loading' : 'search.failed') }}
+    </template>
+  </LazyUContentSearch>
 </template>
