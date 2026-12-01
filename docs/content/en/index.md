@@ -205,23 +205,6 @@ This action cannot be undone.
     ::::u-page-card
     ---
     spotlight: true
-    class: col-span-2
-    target: _blank
-    ---
-      :::::browser-frame
-      :video{.rounded-md controls loop playsinline src="https://res.cloudinary.com/nuxt/video/upload/v1767647099/studio/studio-demo_eiofld.mp4"}
-      :::::
-
-    #title
-    Edit your content in production with [Nuxt Studio](https://nuxt.studio)
-
-    #description
-    Write and manage your content visually, with zero Markdown knowledge required. Let your non technical colleagues collaborate on the documentation and integrate Vue components without code skills.
-    ::::
-
-    ::::u-page-card
-    ---
-    spotlight: true
     class: col-span-2 lg:col-span-1
     target: _blank
     to: https://image.nuxt.com/
@@ -272,7 +255,7 @@ This action cannot be undone.
     ::::u-page-card
     ---
     spotlight: true
-    class: col-span-2
+    class: col-span-2 lg:col-span-1
     target: _blank
     to: /en/ai/mcp
     ---

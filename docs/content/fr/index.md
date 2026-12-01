@@ -205,23 +205,6 @@ Cette action est irréversible.
     ::::u-page-card
     ---
     spotlight: true
-    class: col-span-2
-    target: _blank
-    ---
-      :::::browser-frame
-      :video{.rounded-md controls loop playsinline src="https://res.cloudinary.com/nuxt/video/upload/v1767647099/studio/studio-demo_eiofld.mp4"}
-      :::::
-
-    #title
-    Edition en production avec [Nuxt Studio](https://nuxt.studio)
-
-    #description
-    Rédigez et gérez votre contenu visuellement, sans aucune connaissance de Markdown requise. Laissez vos collègues non techniques collaborer sur la documentation et intégrer des composants Vue sans compétences en code.
-    ::::
-
-    ::::u-page-card
-    ---
-    spotlight: true
     class: col-span-2 lg:col-span-1
     target: _blank
     to: https://image.nuxt.com/
@@ -272,7 +255,7 @@ Cette action est irréversible.
     ::::u-page-card
     ---
     spotlight: true
-    class: col-span-2
+    class: col-span-2 lg:col-span-1
     target: _blank
     to: /fr/ai/mcp
     ---
