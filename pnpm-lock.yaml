@@ -189,7 +189,7 @@ overrides:
   '@nuxt/content': https://pkg.pr.new/@nuxt/content@3de1066
   comark: https://pkg.pr.new/comark@647
   '@comark/vue': https://pkg.pr.new/@comark/vue@647
-  comark-content: https://pkg.pr.new/comark-content@173
+  comark-content: https://pkg.pr.new/comark-content@c245cc3
   nuxt-agent-discovery: https://pkg.pr.new/benjamincanac/nuxt-agent-discovery@584d145
 
 importers:
@@ -337,8 +337,8 @@ importers:
         specifier: ^7.0.181
         version: 7.0.181(zod@4.6.7)
       comark-content:
-        specifier: https://pkg.pr.new/comark-content@173
-        version: https://pkg.pr.new/comark-content@173(forges@0.3.2)(rangi@2.2.0)(shiki@4.6.0)(unstorage@1.17.6(db0@0.3.4(better-sqlite3@13.2.0))(ioredis@5.11.1(supports-color@10.2.2)))
+        specifier: https://pkg.pr.new/comark-content@c245cc3
+        version: https://pkg.pr.new/comark-content@c245cc3(forges@0.3.2)(rangi@2.2.0)(shiki@4.6.0)(unstorage@1.17.6(db0@0.3.4(better-sqlite3@13.2.0))(ioredis@5.11.1(supports-color@10.2.2)))
       defu:
         specifier: ^6.1.7
         version: 6.1.7
@@ -4026,9 +4026,9 @@ packages:
   colortranslator@5.0.0:
     resolution: {integrity: sha512-Z3UPUKasUVDFCDYAjP2fmlVRf1jFHJv1izAmPjiOa0OCIw1W7iC8PZ2GsoDa8uZv+mKyWopxxStT9q05+27h7w==}
 
-  comark-content@https://pkg.pr.new/comark-content@173:
-    resolution: {integrity: sha512-gZIVwBKdxjXmXMm5ECUad0JKlvj5EQRcka64UF7I4MesCQ18Ga5zjuElWLjG6qopNC9yQRzRQXc0HHcnHz7UpQ==, tarball: https://pkg.pr.new/comark-content@173}
-    version: 0.6.3
+  comark-content@https://pkg.pr.new/comark-content@c245cc3:
+    resolution: {integrity: sha512-oWoIeiMdvDIVfB4qCYyYBMNyGNz6XQ0StdpbrSox0FUAaWtnlR1t7S2PD21Ak8j7NGc5l13x6aYvVLLiOGx7QQ==, tarball: https://pkg.pr.new/comark-content@c245cc3}
+    version: 0.6.5
     hasBin: true
     peerDependencies:
       forges: ^0.3.0
@@ -8449,7 +8449,7 @@ snapshots:
       '@nuxt/kit': 4.7.0(@nuxt/schema@4.7.0)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.155.0)(rolldown@1.2.19)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.2.19)(rollup@4.68.8)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1)))
       '@sqlite.org/sqlite-wasm': 3.54.1-build1
       comark: https://pkg.pr.new/comark@647(rangi@2.2.0)(shiki@4.6.0)
-      comark-content: https://pkg.pr.new/comark-content@173(forges@0.3.2)(rangi@2.2.0)(shiki@4.6.0)(unstorage@1.17.6(db0@0.3.4(better-sqlite3@13.2.0))(ioredis@5.11.1(supports-color@10.2.2)))
+      comark-content: https://pkg.pr.new/comark-content@c245cc3(forges@0.3.2)(rangi@2.2.0)(shiki@4.6.0)(unstorage@1.17.6(db0@0.3.4(better-sqlite3@13.2.0))(ioredis@5.11.1(supports-color@10.2.2)))
       defu: 6.1.7
       forges: 0.3.2
       jiti: 2.7.0
@@ -12365,7 +12365,7 @@ snapshots:
 
   colortranslator@5.0.0: {}
 
-  comark-content@https://pkg.pr.new/comark-content@173(forges@0.3.2)(rangi@2.2.0)(shiki@4.6.0)(unstorage@1.17.6(db0@0.3.4(better-sqlite3@13.2.0))(ioredis@5.11.1(supports-color@10.2.2))):
+  comark-content@https://pkg.pr.new/comark-content@c245cc3(forges@0.3.2)(rangi@2.2.0)(shiki@4.6.0)(unstorage@1.17.6(db0@0.3.4(better-sqlite3@13.2.0))(ioredis@5.11.1(supports-color@10.2.2))):
     dependencies:
       comark: https://pkg.pr.new/comark@647(rangi@2.2.0)(shiki@4.6.0)
       hookable: 6.1.2

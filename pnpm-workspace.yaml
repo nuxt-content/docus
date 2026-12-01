@@ -17,7 +17,7 @@ overrides:
   comark: https://pkg.pr.new/comark@647
   '@comark/vue': https://pkg.pr.new/@comark/vue@647
   # comarkdown/comark-content#173 updates frontmatter imports for comark#633.
-  comark-content: https://pkg.pr.new/comark-content@173
+  comark-content: https://pkg.pr.new/comark-content@c245cc3
   # 0.8.3 refuses Nuxt Content v4: latest build of benjamincanac/nuxt-agent-discovery#61.
   nuxt-agent-discovery: https://pkg.pr.new/benjamincanac/nuxt-agent-discovery@584d145
 

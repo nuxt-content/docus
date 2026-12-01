@@ -41,7 +41,7 @@ npm pkg set \
   "overrides.@nuxt/content=https://pkg.pr.new/@nuxt/content@3de1066" \
   "overrides.comark=https://pkg.pr.new/comark@647" \
   "overrides.@comark/vue=https://pkg.pr.new/@comark/vue@647" \
-  "overrides.comark-content=https://pkg.pr.new/comark-content@173" \
+  "overrides.comark-content=https://pkg.pr.new/comark-content@c245cc3" \
   "overrides.nuxt-agent-discovery=https://pkg.pr.new/benjamincanac/nuxt-agent-discovery@584d145"
 npm install --no-audit --no-fund
 npm install --save-dev --no-audit --no-fund typescript vue-tsc
