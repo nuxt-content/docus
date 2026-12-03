@@ -8,9 +8,9 @@ packages:
 overrides:
   # devframe (via @nuxt/fonts) needs h3 v2.
   h3@1: 1.15.11
-  ai: ^7.0.181
-  '@ai-sdk/vue': ^4.0.181
-  '@ai-sdk/gateway': ^4.0.154
+  ai: ^7.0.186
+  '@ai-sdk/vue': ^4.0.186
+  '@ai-sdk/gateway': ^4.0.159
   # Nuxt Content v4 isn't on npm yet: nuxt/content#3931 (search in a web worker), on top of the latest `v4`.
   '@nuxt/content': https://pkg.pr.new/@nuxt/content@3de1066
   # comarkdown/comark#647 (full-width highlighted lines) on top of `main` (#599, #632, #633).

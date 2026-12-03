@@ -6,8 +6,8 @@
     "build": "nuxt build --extends docus"
   },
   "dependencies": {
-    "@ai-sdk/mistral": "^4.0.89",
-    "ai": "^7.0.181",
+    "@ai-sdk/mistral": "^4.0.92",
+    "ai": "^7.0.186",
     "docus": "workspace:*",
     "nuxt": "^4.7.0"
   }
