@@ -12,7 +12,6 @@ const sources: ContentSourceOptions[] = JSON.parse(process.env.DOCUS_CONTENT_SOU
 const schema = z.toJSONSchema(docsSchema) as JsonSchema
 
 export const content = createNuxtContent({
-  mode: 'server-only',
   // One source per locale, so the browser search loads only the current one
   sources: Object.fromEntries(sources.map(source => [source.name, fs(source.dir ? `content/${source.dir}` : 'content', {
     cwd: import.meta.rootDir,

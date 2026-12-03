@@ -251,13 +251,9 @@ export default defineNuxtModule({
     }
 
     const contentOptions = ((nuxt.options as typeof nuxt.options & { content?: ContentOptions }).content ||= {})
-    if (contentOptions.mode !== undefined && contentOptions.mode !== 'server-only') {
-      log.warn(`\`content.mode: ${JSON.stringify(contentOptions.mode)}\` is replaced by \`"server-only"\`, which \`docus.mode: 'prerender'\` needs.`)
-    }
     if (contentOptions.compatibilityVersion !== undefined && contentOptions.compatibilityVersion !== 4) {
       log.warn(`\`content.compatibilityVersion: ${JSON.stringify(contentOptions.compatibilityVersion)}\` is replaced by \`4\`, which \`docus.mode: 'prerender'\` needs.`)
     }
-    contentOptions.mode = 'server-only'
     contentOptions.compatibilityVersion = 4
 
     // Read by the layer's `server/content.ts`, at build here and on the server through `nitro.replace`

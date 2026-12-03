@@ -11,11 +11,11 @@ overrides:
   ai: ^7.0.186
   '@ai-sdk/vue': ^4.0.186
   '@ai-sdk/gateway': ^4.0.159
-  # Nuxt Content v4 isn't on npm yet: nuxt/content#3931 (search in a web worker), on top of the latest `v4`.
-  '@nuxt/content': https://pkg.pr.new/@nuxt/content@3de1066
-  # comarkdown/comark#647 (full-width highlighted lines) on top of `main` (#599, #632, #633).
-  comark: https://pkg.pr.new/comark@647
-  '@comark/vue': https://pkg.pr.new/@comark/vue@647
+  # Nuxt Content v4 isn't on npm yet: nuxt/content#3931 (search in a web worker), stacked on #3950 (no more `content.mode`).
+  '@nuxt/content': https://pkg.pr.new/@nuxt/content@df4c96f
+  # comarkdown/comark#647 (full-width highlighted lines) at 0cfe94e, on top of `main` (#599, #632, #633), before 0.10.0 moves the plugins out.
+  comark: https://pkg.pr.new/comark@0cfe94e
+  '@comark/vue': https://pkg.pr.new/@comark/vue@0cfe94e
   # comarkdown/comark-content#173 updates frontmatter imports for comark#633.
   comark-content: https://pkg.pr.new/comark-content@c245cc3
   # 0.8.3 refuses Nuxt Content v4: latest build of benjamincanac/nuxt-agent-discovery#61.
