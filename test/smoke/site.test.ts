@@ -28,6 +28,16 @@ describe(`smoke: ${siteURL.href} (${target})`, () => {
       expect(await res.text()).toContain(`<title>${page.title}`)
     })
 
+    it('links a documentation page to its markdown file on GitHub', async ({ skip }) => {
+      const html = await (await requestHTML(page.path)).text()
+      const edit = html.match(/href="(https:\/\/github\.com\/[^"]+\/edit\/[^"]+)"/)?.[1]
+      if (!edit) skip('no GitHub repository configured')
+
+      const contentPath = edit!.split('/content/')[1]
+      if (page.locale) expect(contentPath).toMatch(new RegExp(`^${page.locale}/`))
+      expect(contentPath).toMatch(/[^.]\.md$/)
+    })
+
     it('returns a 404 for unknown pages', async () => {
       const res = await requestHTML(`${page.locale ? `/${page.locale}` : ''}/__docus-smoke-not-found__`)
       expect(res.status).toBe(404)

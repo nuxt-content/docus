@@ -257,9 +257,23 @@ export default defineNuxtModule({
     contentOptions.compatibilityVersion = 4
 
     // Read by the layer's `server/content.ts`, at build here and on the server through `nitro.replace`
-    process.env.DOCUS_CONTENT_SOURCES = JSON.stringify(getContentSources(dir, contentLocales))
+    const contentSources = getContentSources(dir, contentLocales)
+    process.env.DOCUS_CONTENT_SOURCES = JSON.stringify(contentSources)
     nuxt.options.nitro.replace = defu(nuxt.options.nitro.replace, {
       'process.env.DOCUS_CONTENT_SOURCES': JSON.stringify(process.env.DOCUS_CONTENT_SOURCES),
+    })
+
+    // A page's `meta.stem` is relative to its source folder, so the edit link needs that folder
+    addTemplate({
+      filename: 'docus/content-dirs.mjs',
+      getContents: () => `export const contentDirs = ${JSON.stringify(Object.fromEntries(contentSources.map(source => [source.name, source.dir])))}`,
+    })
+    addTypeTemplate({
+      filename: 'types/docus-content-dirs.d.ts',
+      getContents: () => `declare module '#build/docus/content-dirs.mjs' {
+  export const contentDirs: Record<string, string>
+}
+`,
     })
 
     /*

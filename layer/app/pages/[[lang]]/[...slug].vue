@@ -4,6 +4,7 @@ import type { ContentNavigationItem } from '@nuxt/content'
 import { findPageHeadline } from '@nuxt/content/utils'
 import type { DocsPage } from '../../types'
 import { findSurround } from '../../utils/navigation'
+import { contentDirs } from '#build/docus/content-dirs.mjs'
 
 definePageMeta({
   layout: 'docs',
@@ -59,7 +60,8 @@ const editLink = computed(() => {
     github.value.branch,
     github.value.rootDir,
     'content',
-    `${page.value?.meta.stem}.${page.value?.meta.extension}`,
+    contentDirs[page.value!.meta.source],
+    `${page.value!.meta.stem}${page.value!.meta.extension}`,
   ].filter(Boolean).join('/')
 })
 </script>
