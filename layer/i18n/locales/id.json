@@ -74,5 +74,9 @@
       "finding": "Menemukan jawaban terbaik",
       "finished": "Sumber yang digunakan"
     }
+  },
+  "search": {
+    "loading": "Memuat pencarian...",
+    "failed": "Pencarian tidak dapat dimuat. Periksa koneksi Anda dan coba lagi."
   }
 }

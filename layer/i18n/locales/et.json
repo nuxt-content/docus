@@ -74,5 +74,9 @@
       "finding": "Parima vastuse leidmine",
       "finished": "Kasutatud allikad"
     }
+  },
+  "search": {
+    "loading": "Otsingu laadimine...",
+    "failed": "Otsingut ei õnnestunud laadida. Kontrolli ühendust ja proovi uuesti."
   }
 }

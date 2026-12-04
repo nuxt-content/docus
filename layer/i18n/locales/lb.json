@@ -74,5 +74,9 @@
       "finding": "Déi bescht Äntwert gëtt fonnt",
       "finished": "Benotzte Quellen"
     }
+  },
+  "search": {
+    "loading": "Sich gëtt gelueden...",
+    "failed": "D'Sich konnt net geluede ginn. Kuckt Är Verbindung no a probéiert nach eng Kéier."
   }
 }

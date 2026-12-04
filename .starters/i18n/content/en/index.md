@@ -97,15 +97,13 @@ Shipped with many features
 
   :::u-page-feature
   ---
-  icon: i-simple-icons-nuxt
-  target: _blank
-  to: https://content.nuxt.com/studio
+  icon: i-lucide-sparkles
   ---
   #title
-  Edit in production with [Nuxt Studio]{.text-primary}
+  [AI-ready]{.text-primary} with a built-in MCP server
   
   #description
-  Edit your content in production with zero Markdown knowledge required. Let your non technical colleagues collaborate on the documentation and integrate Vue components without code skills.
+  Every Docus site exposes an MCP server, `llms.txt`, and raw Markdown for each page, so AI tools can read your documentation.
   :::
 
   :::u-page-feature

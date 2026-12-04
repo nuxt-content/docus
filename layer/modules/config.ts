@@ -3,9 +3,10 @@ import { defu } from 'defu'
 import { resolveModulePath } from 'exsolve'
 import { readdirSync } from 'node:fs'
 import { dirname } from 'pathe'
+import type { ModuleOptions as ContentOptions } from '@nuxt/content'
 import type { ModuleOptions as AgentDiscoveryOptions } from 'nuxt-agent-discovery'
 import { findLocaleFile, getLocaleKey, normalizeLocale } from '../utils/locale'
-import { findLocaleFolder } from '../utils/pages'
+import { findLocaleFolder, getContentSources } from '../utils/pages'
 import { getPackageJsonMetadata, resolveSiteURL } from '../utils/meta'
 import { getGitBranch, getGitEnv, getLocalGitInfo } from '../utils/git'
 
@@ -14,6 +15,7 @@ const log = logger.withTag('docus')
 type I18nLocale = string | { code: string, name?: string, language?: string }
 type DocusI18nOptions = { locales?: I18nLocale[], defaultLocale?: string, strategy?: string }
 type DocusMcpOptions = { route?: string, enabled?: boolean, name?: string, browserRedirect?: string }
+type DocusLlmsSection = { title: string, description?: string, navigation?: string }
 type RegisterModuleOptions = {
   langDir: string
   locales: Array<{ code: string, name: string, language: string, file: string }>
@@ -128,6 +130,7 @@ export default defineNuxtModule({
     */
     const i18nOptions = typedNuxtOptions.i18n
     const i18nLocaleKeys: string[] = []
+    let contentLocales: string[] | undefined
 
     if (i18nOptions && typeof i18nOptions === 'object' && i18nOptions.locales) {
       const { resolve } = createResolver(import.meta.url)
@@ -194,6 +197,14 @@ export default defineNuxtModule({
       }
 
       i18nLocaleKeys.push(...filteredLocales.map(locale => getLocaleKey(locale.code)))
+      contentLocales = filteredLocales.map(locale => locale.code)
+
+      // One `llms.txt` section per locale, after the app's own sections
+      const llms = nuxt.options.llms as { sections?: DocusLlmsSection[] }
+      llms.sections = [
+        ...(llms.sections || []),
+        ...filteredLocales.map(locale => ({ title: locale.name || locale.code, description: 'Every page below is available as raw markdown.', navigation: `/${locale.code}` })),
+      ]
 
       // Expose filtered locales
       nuxt.options.runtimeConfig.public.docus = {
@@ -230,6 +241,40 @@ export default defineNuxtModule({
         })
       })
     }
+
+    /*
+    ** Content: `docus.mode` decides how Nuxt Content runs
+    */
+    const mode = docusOptions?.mode ?? 'prerender'
+    if (mode !== 'prerender') {
+      throw new Error(`[docus] \`docus.mode: '${mode}'\` is not supported. Supported modes: 'prerender'.`)
+    }
+
+    const contentOptions = ((nuxt.options as typeof nuxt.options & { content?: ContentOptions }).content ||= {})
+    if (contentOptions.compatibilityVersion !== undefined && contentOptions.compatibilityVersion !== 4) {
+      log.warn(`\`content.compatibilityVersion: ${JSON.stringify(contentOptions.compatibilityVersion)}\` is replaced by \`4\`, which \`docus.mode: 'prerender'\` needs.`)
+    }
+    contentOptions.compatibilityVersion = 4
+
+    // Read by the layer's `server/content.ts`, at build here and on the server through `nitro.replace`
+    const contentSources = getContentSources(dir, contentLocales)
+    process.env.DOCUS_CONTENT_SOURCES = JSON.stringify(contentSources)
+    nuxt.options.nitro.replace = defu(nuxt.options.nitro.replace, {
+      'process.env.DOCUS_CONTENT_SOURCES': JSON.stringify(process.env.DOCUS_CONTENT_SOURCES),
+    })
+
+    // A page's `meta.stem` is relative to its source folder, so the edit link needs that folder
+    addTemplate({
+      filename: 'docus/content-dirs.mjs',
+      getContents: () => `export const contentDirs = ${JSON.stringify(Object.fromEntries(contentSources.map(source => [source.name, source.dir])))}`,
+    })
+    addTypeTemplate({
+      filename: 'types/docus-content-dirs.d.ts',
+      getContents: () => `declare module '#build/docus/content-dirs.mjs' {
+  export const contentDirs: Record<string, string>
+}
+`,
+    })
 
     /*
     ** Nuxt UI locales

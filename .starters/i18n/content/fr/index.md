@@ -95,15 +95,13 @@ Livré avec de nombreuses fonctionnalités
 
   :::u-page-feature
   ---
-  icon: i-simple-icons-nuxt
-  target: _blank
-  to: https://content.nuxt.com/studio
+  icon: i-lucide-sparkles
   ---
   #title
-  Éditez en production avec [Nuxt Studio]{.text-primary}
+  [Prêt pour l'IA]{.text-primary} avec un serveur MCP intégré
   
   #description
-  Éditez votre contenu en production avec zéro connaissance de Markdown requise. Laissez vos collègues non techniques collaborer sur la documentation et intégrer des composants Vue sans compétences en code.
+  Chaque site Docus expose un serveur MCP, `llms.txt` et chaque page en Markdown brut pour que les outils IA puissent lire votre documentation.
   :::
 
   :::u-page-feature

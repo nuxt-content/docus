@@ -74,5 +74,9 @@
       "finding": "Find det bedste svar",
       "finished": "Anvendte kilder"
     }
+  },
+  "search": {
+    "loading": "Indlæser søgning...",
+    "failed": "Søgningen kunne ikke indlæses. Tjek din forbindelse, og prøv igen."
   }
 }
