@@ -1,5 +1,5 @@
 import { defineMarkdownComponent } from '@comark/vue'
-import rangi from '@comark/vue/plugins/rangi'
+import rangi from '@comark/plugin-rangi'
 import { github } from 'rangi/themes'
 
 export default defineMarkdownComponent({
