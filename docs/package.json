@@ -7,8 +7,8 @@
     "dev": "nuxt dev"
   },
   "dependencies": {
-    "@nuxt/ui": "^4.13.1",
-    "@nuxtjs/i18n": "^10.7.0",
+    "@nuxt/ui": "^4.13.2",
+    "@nuxtjs/i18n": "^10.8.0",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
     "docus": "workspace:*",
@@ -17,7 +17,7 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@ai-sdk/vue": "^4.0.186",
-    "ai": "^7.0.186"
+    "@ai-sdk/vue": "^4.0.195",
+    "ai": "^7.1.5"
   }
 }

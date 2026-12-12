@@ -25,16 +25,16 @@
     "check:vercel-output": "node scripts/check-vercel-output.mts"
   },
   "devDependencies": {
-    "@iconify-json/lucide": "^1.2.161",
-    "@iconify-json/simple-icons": "^1.2.104",
-    "@iconify-json/vscode-icons": "^1.2.101",
+    "@iconify-json/lucide": "^1.2.165",
+    "@iconify-json/simple-icons": "^1.2.106",
+    "@iconify-json/vscode-icons": "^1.2.105",
     "@nuxt/eslint": "^1.17.0",
     "@nuxt/eslint-config": "^1.17.0",
     "eslint": "^10.16.0",
     "nuxt": "4.7.0",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2",
-    "vue-tsc": "^3.3.14"
+    "vue-tsc": "^3.4.1"
   },
-  "packageManager": "pnpm@12.24.0"
+  "packageManager": "pnpm@12.29.0"
 }
