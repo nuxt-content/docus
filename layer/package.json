@@ -49,7 +49,7 @@
     "ai": "^7.0.186",
     "defu": "^6.1.7",
     "exsolve": "^1.2.0",
-    "git-url-parse": "^16.1.0",
+    "git-url-parse": "^17.0.0",
     "h3": "^1.15.11",
     "nuxt-agent-discovery": "^0.8.3",
     "nuxt-llms": "^0.3.2",
