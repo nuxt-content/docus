@@ -24,11 +24,11 @@
   },
   "dependencies": {
     "citty": "^0.2.2",
-    "create-nuxt": "4.1.0"
+    "create-nuxt": "4.2.0"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "tsup": "^9.0.0",
-    "tsx": "^4.23.15"
+    "tsx": "^4.23.16"
   }
 }
