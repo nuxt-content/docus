@@ -31,7 +31,7 @@
     "@nuxt/eslint": "^1.17.0",
     "@nuxt/eslint-config": "^1.17.0",
     "eslint": "^10.16.0",
-    "nuxt": "4.7.0",
+    "nuxt": "4.7.1",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2",
     "vue-tsc": "^3.3.14"
