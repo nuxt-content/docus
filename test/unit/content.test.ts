@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getAvailableLocales, getCollectionsToQuery, isNavigationPath } from '../../layer/server/utils/content'
+import { getAvailableLocales, getCollectionsToQuery, getSitemapCollections, isNavigationPath } from '../../layer/server/utils/content'
 
 describe('getAvailableLocales', () => {
   it('prefers the filtered locales', () => {
@@ -35,6 +35,21 @@ describe('getCollectionsToQuery', () => {
   it('queries every locale when none or an unknown one is given', () => {
     expect(getCollectionsToQuery(undefined, ['en', 'zh-tw'])).toEqual(['docs_en', 'docs_zh_tw'])
     expect(getCollectionsToQuery('de', ['en', 'fr'])).toEqual(['docs_en', 'docs_fr'])
+  })
+})
+
+describe('getSitemapCollections', () => {
+  it('does not query a landing collection that is not registered', () => {
+    expect(getSitemapCollections([], ['docs', 'info'])).toEqual(['docs'])
+  })
+
+  it('keeps a registered landing collection', () => {
+    expect(getSitemapCollections([], ['docs', 'landing', 'info'])).toEqual(['docs', 'landing'])
+  })
+
+  it('only keeps registered per-locale landing collections', () => {
+    expect(getSitemapCollections(['en', 'fr'], ['docs_en', 'docs_fr', 'landing_en', 'info']))
+      .toEqual(['docs_en', 'docs_fr', 'landing_en'])
   })
 })
 
