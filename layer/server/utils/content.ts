@@ -26,6 +26,21 @@ export function getCollectionsToQuery(locale: string | undefined, availableLocal
     : ['docs']
 }
 
+export function getSitemapCollections(availableLocales: string[], registeredCollections: string[]): string[] {
+  const collections = getCollectionsToQuery(undefined, availableLocales)
+
+  if (availableLocales.length > 0) {
+    for (const locale of availableLocales) {
+      collections.push(`landing_${getLocaleKey(locale)}`)
+    }
+  }
+  else {
+    collections.push('landing')
+  }
+
+  return collections.filter(collection => registeredCollections.includes(collection))
+}
+
 export function isNavigationPath(path: string): boolean {
   return path.endsWith('.navigation') || path.includes('/.navigation/')
 }

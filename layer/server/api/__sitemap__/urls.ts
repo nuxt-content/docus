@@ -1,6 +1,6 @@
 import { queryCollection } from '@nuxt/content/server'
-import { getLocaleKey } from '../../../utils/locale'
-import { getAvailableLocales, getCollectionsToQuery, isNavigationPath } from '../../utils/content'
+import { tables } from '#content/manifest'
+import { getAvailableLocales, getSitemapCollections, isNavigationPath } from '../../utils/content'
 
 type Page = Record<string, unknown> & { path?: string, meta?: Record<string, unknown> }
 
@@ -12,21 +12,12 @@ type Page = Record<string, unknown> & { path?: string, meta?: Record<string, unk
 export default defineSitemapEventHandler(async (event) => {
   const config = useRuntimeConfig(event)
   const availableLocales = getAvailableLocales(config.public as Record<string, unknown>)
-  const collections = getCollectionsToQuery(undefined, availableLocales)
-
-  if (availableLocales.length > 0) {
-    for (const locale of availableLocales) {
-      collections.push(`landing_${getLocaleKey(locale)}`)
-    }
-  }
-  else {
-    collections.push('landing')
-  }
+  const collections = getSitemapCollections(availableLocales, Object.keys(tables))
 
   const urls: Array<{ loc: string, lastmod?: string }> = []
 
   for (const collection of collections) {
-    // Collection might not exist, skip it
+    // Collections are filtered against the content manifest above, so every query targets a registered collection.
     const pages = await (queryCollection as unknown as (event: unknown, collection: string) => { all: () => Promise<Page[]> })(event, collection).all().catch(() => [] as Page[])
 
     for (const page of pages) {
