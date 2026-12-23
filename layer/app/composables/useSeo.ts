@@ -2,7 +2,8 @@ import type { MaybeRefOrGetter } from 'vue'
 import type { AppConfig } from 'nuxt/schema'
 import type { SoftwareApp } from 'nuxt-schema-org/schema'
 import type { BreadcrumbItem } from '../utils/navigation'
-import { joinURL, withoutTrailingSlash } from 'ufo'
+import { joinURL } from 'ufo'
+import { withAppBaseURL } from '../../utils/url'
 
 export interface UseSeoOptions {
   /**
@@ -97,6 +98,7 @@ function identityNode(schema: SeoSchemaConfig | undefined, name: string, descrip
 export function useSeo(options: UseSeoOptions) {
   const route = useRoute()
   const site = useSiteConfig()
+  const { app } = useRuntimeConfig()
   const seoSchema = useAppConfig().seo?.schema
   const { locale, locales, isEnabled: isI18nEnabled, switchLocalePath } = useDocusI18n()
 
@@ -109,7 +111,7 @@ export function useSeo(options: UseSeoOptions) {
   const breadcrumbs = computed(() => toValue(options.breadcrumbs))
 
   // Base URL for building other URLs
-  const baseUrl = computed(() => site.url ? withoutTrailingSlash(site.url) : '')
+  const baseUrl = computed(() => site.url ? withAppBaseURL(site.url, app.baseURL) : '')
   const canonicalUrl = computed(() => baseUrl.value ? joinURL(baseUrl.value, route.path) : undefined)
 
   // Set meta tags
