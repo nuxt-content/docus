@@ -8,6 +8,7 @@ import { findLocaleFile, getLocaleKey, normalizeLocale } from '../utils/locale'
 import { findLocaleFolder } from '../utils/pages'
 import { getPackageJsonMetadata, resolveSiteURL } from '../utils/meta'
 import { getGitBranch, getGitEnv, getLocalGitInfo } from '../utils/git'
+import { withAppBaseURL } from '../utils/url'
 
 const log = logger.withTag('docus')
 
@@ -31,7 +32,7 @@ export default defineNuxtModule({
     const siteName = (typeof nuxt.options.site === 'object' && nuxt.options.site?.name) || meta.name || gitInfo?.name || ''
 
     nuxt.options.llms = defu(nuxt.options.llms, {
-      domain: url,
+      domain: url && withAppBaseURL(url, nuxt.options.app.baseURL),
       title: siteName,
       description: meta.description || '',
       full: {
