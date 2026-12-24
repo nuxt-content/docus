@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { isNavigationPath } from '../../utils/content'
 
 export default defineMcpTool({
+  title: 'Get Page',
   description: `Retrieves the full content and details of a specific documentation page.
 
 WHEN TO USE: Use this tool when you know the EXACT path to a documentation page. Common use cases:
