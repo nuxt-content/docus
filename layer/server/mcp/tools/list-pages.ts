@@ -4,6 +4,7 @@ import { normalizeLocale } from '../../../utils/locale'
 import { getAvailableLocales } from '../../utils/content'
 
 export default defineMcpTool({
+  title: 'List Pages',
   description: `Lists all available documentation pages with their categories and basic information.
 
 WHEN TO USE: Use this tool when you need to EXPLORE or SEARCH for documentation about a topic but don't know the exact page path. Common scenarios:
