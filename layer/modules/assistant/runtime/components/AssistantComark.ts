@@ -1,5 +1,5 @@
 import { defineMarkdownComponent } from '@comark/vue'
-import highlight from '@comark/vue/plugins/shiki'
+import highlight from '@comark/plugin-shiki'
 
 export default defineMarkdownComponent({
   name: 'AssistantComark',
