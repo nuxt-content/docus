@@ -27,10 +27,10 @@ const links = computed<FooterLink[]>(() => {
 
   const githubLink = appConfig.github && appConfig.github.url
     ? [{
-        'icon': 'i-simple-icons-github',
+        'icon': appConfig.github.icon || 'i-simple-icons-github',
         'to': appConfig.github.url,
         'target': '_blank' as const,
-        'aria-label': 'GitHub repository',
+        'aria-label': appConfig.github.icon ? 'Repository' : 'GitHub repository',
       }]
     : []
 
