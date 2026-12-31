@@ -13,10 +13,10 @@ const { subNavigationMode } = useSubNavigation()
 const links = computed(() => appConfig.github && appConfig.github.url
   ? [
       {
-        'icon': 'i-simple-icons-github',
+        'icon': appConfig.github.icon || 'i-simple-icons-github',
         'to': appConfig.github.url,
         'target': '_blank',
-        'aria-label': 'GitHub',
+        'aria-label': appConfig.github.icon ? 'Repository' : 'GitHub',
       },
     ]
   : [])

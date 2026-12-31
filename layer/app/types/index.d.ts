@@ -132,6 +132,8 @@ declare module '@nuxt/schema' {
       owner: string
       name: string
       url: string
+      /** Icon for the repository link in the header and footer. */
+      icon?: string
       branch: string
       rootDir?: string
     } | false
